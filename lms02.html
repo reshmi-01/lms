@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityCare General Hospital | Patient Appointments</title>
+  <style>
+    /* Basic focus & skip-link styles for keyboard navigation */
+    body { font-family: system-ui, sans-serif; line-height: 1.6; margin: 0; color: #1a1a1a; }
+    .skip-link { position: absolute; left: -999px; background: #005a9c; color: #fff; padding: 8px; }
+    .skip-link:focus { left: 10px; top: 10px; z-index: 100; }
+    :focus-visible { outline: 3px solid #005a9c; outline-offset: 2px; }
+    header, main, footer { max-width: 960px; margin: auto; padding: 1rem; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; padding: 0; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select, textarea { width: 100%; max-width: 400px; padding: 0.5rem; font-size: 1rem; }
+    .error-msg { color: #b00020; font-size: 0.875rem; display: block; }
+  </style>
+</head>
+<body>
+  <!-- Keyboard Skip Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>CityCare General Hospital</h1>
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#services">Hospital Services</a></li>
+        <li><a href="#doctors">Our Doctors</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hospital Services -->
+    <section id="services" aria-labelledby="services-heading">
+      <h2 id="services-heading">Hospital Services</h2>
+      <article>
+        <h3>24/7 Emergency &amp; Trauma Care</h3>
+        <p>Immediate medical attention equipped with advanced life-support facilities.</p>
+      </article>
+      <article>
+        <h3>Outpatient Diagnostics</h3>
+        <p>Comprehensive pathology, radiology, and preventive health check-up packages.</p>
+      </article>
+    </section>
+
+    <!-- Section 2: Doctor Information -->
+    <section id="doctors" aria-labelledby="doctors-heading">
+      <h2 id="doctors-heading">Our Specialists</h2>
+      <article>
+        <h3>Dr. Reshmi Chowdary, MD</h3>
+        <p><strong>Department:</strong> Cardiology | <strong>OPD Hours:</strong> Mon–Fri, 10:00 AM – 2:00 PM</p>
+      </article>
+      <article>
+        <h3>Dr. Sai Likitha, MS</h3>
+        <p><strong>Department:</strong> Orthopaedics | <strong>OPD Hours:</strong> Tue–Sat, 4:00 PM – 7:00 PM</p>
+      </article>
+    </section>
+
+    <!-- Section 3: Accessible Patient Appointment Form -->
+    <section id="appointment" aria-labelledby="appointment-heading">
+      <h2 id="appointment-heading">Book a Patient Appointment</h2>
+      <p id="form-instructions">Fields marked with <span aria-hidden="true">*</span> are required.</p>
+
+      <form id="appointment-form" novalidate aria-describedby="form-instructions">
+        <fieldset>
+          <legend>Patient Details</legend>
+
+          <div class="form-group">
+            <label for="patient-name">Full Name *</label>
+            <input type="text" id="patient-name" name="patientName" required autocomplete="name" aria-required="true" />
+            <span class="error-msg" id="name-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-email">Email Address *</label>
+            <input type="email" id="patient-email" name="patientEmail" required autocomplete="email" aria-required="true" />
+            <span class="error-msg" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-phone">Mobile Number (10 digits) *</label>
+            <input type="tel" id="patient-phone" name="patientPhone" pattern="[0-9]{10}" required autocomplete="tel" aria-required="true" />
+            <span class="error-msg" id="phone-error" aria-live="polite"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Appointment Preferences</legend>
+
+          <div class="form-group">
+            <label for="department">Select Department / Doctor *</label>
+            <select id="department" name="department" required aria-required="true">
+              <option value="">-- Choose a Specialist --</option>
+              <option value="cardiology">Cardiology — Dr. Reshmi Chowdary</option>
+              <option value="orthopaedics">Orthopaedics — Dr. Sai Likitha</option>
+            </select>
+            <span class="error-msg" id="dept-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="appt-date">Preferred Date *</label>
+            <input type="date" id="appt-date" name="apptDate" required aria-required="true" />
+            <span class="error-msg" id="date-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="symptoms">Brief Reason for Visit (Optional)</label>
+            <textarea id="symptoms" name="symptoms" rows="3"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit">Confirm Appointment</button>
+        <div id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CityCare General Hospital. Emergency Helpline: 108</p>
+  </footer>
+
+  <!-- Client-side Accessible Validation Script -->
+  <script>
+    const form = document.getElementById('appointment-form');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      let isValid = true;
+      let firstInvalidField = null;
+
+      const fields = [
+        { id: 'patient-name', errId: 'name-error', msg: 'Please enter the patient’s full name.' },
+        { id: 'patient-email', errId: 'email-error', msg: 'Please enter a valid email address.' },
+        { id: 'patient-phone', errId: 'phone-error', msg: 'Please enter a valid 10-digit mobile number.' },
+        { id: 'department', errId: 'dept-error', msg: 'Please select a department or doctor.' },
+        { id: 'appt-date', errId: 'date-error', msg: 'Please select a preferred appointment date.' }
+      ];
+
+      fields.forEach(({ id, errId, msg }) => {
+        const input = document.getElementById(id);
+        const errorSpan = document.getElementById(errId);
+        if (!input.checkValidity()) {
+          errorSpan.textContent = msg;
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', errId);
+          if (!firstInvalidField) firstInvalidField = input;
+          isValid = false;
+        } else {
+          errorSpan.textContent = '';
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+        }
+      });
+
+      if (!isValid) {
+        firstInvalidField.focus();
+      } else {
+        document.getElementById('form-status').textContent = 'Appointment request submitted successfully.';
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
