@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="University Student Activity Management Portal for events and registration.">
+  <title>Student Activity Portal</title>
+</head>
+<body background-color="biege">
+
+  <header>
+    <h1>University Student Activity Management Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="#events">Upcoming Events</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#notices">Notices</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="events">
+      <h2>Upcoming Events</h2>
+
+      <article>
+        <h3>Annual Tech Hackathon</h3>
+        <p>Date: December 10, 2026 | Venue: R, C & F blocks</p>
+        <p>A 24-hour coding competition open to all university students.</p>
+      </article>
+
+      <article>
+        <h3>Cultural Fest 2026</h3>
+        <p>Date: December 15, 2026 | Venue: Open Air Theatre</p>
+        <p>Music, dance, and drama performances by student clubs.</p>
+      </article>
+    </section>
+
+    <section id="activities">
+      <h2> Activities</h2>
+      <ul>
+        <li>Robotics Club</li>
+        <li>Debate and Literary Society</li>
+        <li>Sports and Athletics Wing</li>
+      </ul>
+    </section>
+
+    <section id="register">
+      <h2>Event Registration Form</h2>
+
+      <form action="/submit" method="post">
+        <p>
+          <label for="name">Full Name:</label><br>
+          <input type="text" id="name" name="name" required>
+        </p>
+
+        <p>
+          <label for="roll">Roll Number:</label><br>
+          <input type="text" id="roll" name="roll" required>
+        </p>
+
+        <p>
+          <label for="email">Email Address:</label><br>
+          <input type="email" id="email" name="email" required>
+        </p>
+
+        <p>
+          <label for="event">Select Event:</label><br>
+          <select id="event" name="event" required>
+            <option value="">-- Choose an Event --</option>
+            <option value="hackathon">Annual Tech Hackathon</option>
+            <option value="cultural">Cultural Fest 2026</option>
+            <option value="robotics">Robotics Workshop</option>
+          </select>
+        </p>
+
+        <fieldset>
+          <legend>Year of Study:</legend>
+          <input type="radio" id="year1" name="year" value="1" required>
+          <label for="year1">1st Year</label><br>
+
+          <input type="radio" id="year2" name="year" value="2">
+          <label for="year2">2nd Year</label><br>
+
+          <input type="radio" id="year3" name="year" value="3">
+          <label for="year3">3rd Year</label><br>
+
+          <input type="radio" id="year4" name="year" value="4">
+          <label for="year4">4th Year</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Areas of Interest:</legend>
+          <input type="checkbox" id="tech" name="interest" value="tech">
+          <label for="tech">Technology</label><br>
+
+          <input type="checkbox" id="arts" name="interest" value="arts">
+          <label for="arts">Arts & Culture</label><br>
+
+          <input type="checkbox" id="sports" name="interest" value="sports">
+          <label for="sports">Sports</label>
+        </fieldset>
+
+        <p>
+          <label for="notes">Additional Notes:</label><br>
+          <textarea id="notes" name="notes" rows="4" cols="35"></textarea>
+        </p>
+
+        <button type="submit">Register</button>
+      </form>
+    </section>
+
+    <aside id="notices">
+      <h2>Notice Board</h2>
+      <p>Last date for hackathon registration is December 5, 2026.</p>
+      <p>Contact: https://www.kluniversity.in/</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 University Student Affairs</p>
+  </footer>
+
+</body>
+</html>
