@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Dashboard</title>
+  <style>
+    /* 1. Reusable Design Tokens */
+    :root {
+      --primary-color: #2563eb;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #0f172a;
+      --muted-text: #475569;
+      --border-color: #e2e8f0;
+      --urgent-bg: #fef2f2;
+      --urgent-border: #ef4444;
+      --spacing-md: 1rem;
+      --spacing-lg: 1.5rem;
+      --radius: 0.75rem;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --transition-speed: 0.25s;
+    }
+
+    /* 2. Dark Theme Token Overrides */
+    [data-theme="dark"] {
+      --primary-color: #60a5fa;
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f8fafc;
+      --muted-text: #94a3b8;
+      --border-color: #334155;
+      --urgent-bg: #450a0a;
+      --urgent-border: #f87171;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Base Reset & Theme Transition */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.5;
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing-md);
+      transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    nav {
+      display: flex;
+      gap: var(--spacing-lg);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color var(--transition-speed) ease;
+    }
+
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Buttons */
+    button {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color var(--transition-speed) ease;
+    }
+
+    [data-theme="dark"] button {
+      color: #0f172a;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Dashboard Grid */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--spacing-lg);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    /* 3. Container Query Wrapper */
+    .card-wrapper {
+      container-type: inline-size;
+      container-name: card;
+    }
+
+    /* Cards & Entrance Animation */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      animation: fadeSlideUp 0.4s ease-out both;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* 3. :has() Selector — Highlights card if it contains an urgent alert or checked item */
+    .card:has(.urgent),
+    .card:has(input[type="checkbox"]:checked) {
+      border-color: var(--urgent-border);
+      background-color: var(--urgent-bg);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .card p, .card li {
+      color: var(--muted-text);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background-color: var(--urgent-border);
+      color: #ffffff;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* 3. @container Query — Switches footer layout when card container is wider than 340px */
+    @container card (min-width: 340px) {
+      .card-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 3. Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .card:hover, button:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Konneru Lakshmaiah Deemed to be University</div>
+    <nav aria-label="Main Navigation">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#services">Services</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark Mode</button>
+  </header>
+
+  <main>
+    <section class="dashboard-grid" aria-label="Campus Overview">
+
+      <!-- Card 1: Campus Events -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div>
+            <h2>Campus Events</h2>
+            <ul>
+              <li> Dean Interaction — Main Aduitorium (09:00 AM)</li>
+              <li> ALUMNI — Jasmine Hall (07:30 PM)</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <span>2 events today</span>
+            <button type="button">View Calendar</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 2: Student Clubs -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div>
+            <h2>Student Clubs</h2>
+            <ul>
+              <li> NARTHANA — OAT (09:00 AM)</li>
+              <li> SWARA — Jasmine Hall (07:30 PM)</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <label>
+              <input type="checkbox"> Bookmark Clubs
+            </label>
+            <button type="button">Join Club</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 3: Announcements (Styled automatically via :has(.urgent)) -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div>
+            <h2>Announcements <span class="badge urgent">Urgent</span></h2>
+            <p>First year students can also use Library now after 05:30. Student must carry your their ID.</p>
+          </div>
+          <div class="card-footer">
+            <span>Posted by Dr. V. Krishna Reddy</span>
+            <button type="button">Read Notice</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 4: Campus Services -->
+      <div class="card-wrapper">
+        <article class="card">
+          <div>
+            <h2>Campus Services</h2>
+            <ul>
+              <li>Pickle Ball: working hours 05:00PM - 8:00PM</li>
+              <li>Dispensary Room: Open till 09:00 PM</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <span>All systems active</span>
+            <button type="button">Service Desk</button>
+          </div>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const nextTheme = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', nextTheme);
+      toggleBtn.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    });
+  </script>
+
+</body>
+</html>

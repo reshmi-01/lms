@@ -1,0 +1,10 @@
+
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/reshmi-01/LMS.git
+git push -u origin main
+
+username: reshmi-01
+user email : reshmep21@gmail.com
